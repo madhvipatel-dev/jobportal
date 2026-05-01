@@ -1,0 +1,21 @@
+<h1>Create Job</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input type="text" name="title" placeholder="Job Title"><br><br>
+
+    <textarea name="description" placeholder="Description"></textarea><br><br>
+
+    <input type="text" name="location" placeholder="Location"><br><br>
+
+    <input type="number" name="salary" placeholder="Salary"><br><br>
+
+    <select name="company">
+        {% for c in companies %}
+        <option value="{{ c.id }}">{{ c.name }}</option>
+        {% endfor %}
+    </select><br><br>
+
+    <button type="submit">Create Job</button>
+</form>
